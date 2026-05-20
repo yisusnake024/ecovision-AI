@@ -1,0 +1,23 @@
+{% extends 'main/layout_app.html' %}
+{% block title %}Estadísticas — {{ app_name }}{% endblock %}
+
+{% block content %}
+<h1 class="mb-2 text-2xl font-bold text-white">Estadísticas</h1>
+<p class="mb-8 text-gray-400">Distribución de clasificaciones por categoría</p>
+
+<div class="grid gap-6 lg:grid-cols-2">
+  <section class="glass-card p-6">
+    <canvas id="categoryChart" height="220"></canvas>
+  </section>
+  <section class="glass-card p-6">
+    <canvas id="trendChart" height="220"></canvas>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.ECOVISION_STATS = {{ stats|tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/charts.js') }}" defer></script>
+{% endblock %}

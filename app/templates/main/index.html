@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}{{ app_name }} — Clasificación inteligente de residuos{% endblock %}
+
+{% block body %}
+<section class="mx-auto max-w-6xl px-6 py-20 text-center">
+  <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="Logo" class="mx-auto mb-6 h-20 w-20 rounded-2xl shadow-glow">
+  <h1 class="text-4xl font-bold text-white md:text-5xl">Clasifica residuos con <span class="text-eco-400">IA</span></h1>
+  <p class="mx-auto mt-4 max-w-2xl text-lg text-gray-400">
+    Sube una foto y obtén categoría, confianza y recomendaciones de disposición en segundos.
+  </p>
+  <div class="mt-10 flex flex-wrap justify-center gap-4">
+    <a href="{{ url_for('auth.register') }}" class="btn-primary !w-auto px-8">Comenzar gratis</a>
+    <a href="{{ url_for('auth.login') }}" class="rounded-xl border border-white/15 px-8 py-3 text-gray-300 hover:bg-white/5">Iniciar sesión</a>
+  </div>
+</section>
+
+<section class="mx-auto grid max-w-6xl gap-6 px-6 pb-20 md:grid-cols-3">
+  <article class="glass-card p-6 text-left">
+    <p class="text-2xl">🔍</p>
+    <h3 class="mt-3 font-semibold text-white">Detección IA</h3>
+    <p class="mt-2 text-sm text-gray-400">OpenCV + TensorFlow para preprocesar y clasificar imágenes.</p>
+  </article>
+  <article class="glass-card p-6 text-left">
+    <p class="text-2xl">📊</p>
+    <h3 class="mt-3 font-semibold text-white">Estadísticas</h3>
+    <p class="mt-2 text-sm text-gray-400">Historial y gráficos por categoría de residuo.</p>
+  </article>
+  <article class="glass-card p-6 text-left">
+    <p class="text-2xl">🌱</p>
+    <h3 class="mt-3 font-semibold text-white">Impacto ambiental</h3>
+    <p class="mt-2 text-sm text-gray-400">Recomendaciones de reciclaje y datos de impacto.</p>
+  </article>
+</section>
+{% endblock %}

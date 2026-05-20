@@ -1,0 +1,28 @@
+{% extends 'main/layout_app.html' %}
+{% block title %}Análisis híbrido — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="mb-8">
+  <p class="text-xs font-semibold uppercase tracking-widest text-cyan-400/80">YOLO + Keras</p>
+  <h1 class="mt-1 text-2xl font-bold text-white">Analizar imagen (híbrido)</h1>
+  <p class="mt-1 text-gray-400">Detección multi-objeto con clasificación refinada por residuo</p>
+</div>
+
+<div class="glass-card mx-auto max-w-xl p-8">
+  <form action="{{ url_for('hybrid.analyze_upload') }}" method="post" enctype="multipart/form-data" class="space-y-6">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-cyan-500/30 bg-black/20 px-6 py-12 transition hover:border-cyan-400/50">
+      <span class="text-4xl">📷</span>
+      <span class="mt-3 text-sm font-medium text-white">Seleccionar imagen</span>
+      <span class="mt-1 text-xs text-gray-500">PNG, JPG, WEBP</span>
+      <input type="file" name="image" accept="image/*" required class="mt-4 text-sm text-gray-400 file:mr-4 file:rounded-lg file:border-0 file:bg-cyan-600 file:px-4 file:py-2 file:text-white">
+    </label>
+    <button type="submit" class="w-full rounded-xl bg-gradient-to-r from-cyan-600 to-eco-500 py-3 font-semibold text-white shadow-glow hover:from-cyan-500 hover:to-eco-400">
+      Analizar con IA híbrida
+    </button>
+  </form>
+  <p class="mt-4 text-center text-xs text-gray-500">
+    La ruta clásica sigue en <a href="{{ url_for('detection.upload_page') }}" class="text-eco-400 hover:underline">Subir imagen</a>
+  </p>
+</div>
+{% endblock %}

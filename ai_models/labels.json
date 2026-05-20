@@ -1,0 +1,58 @@
+{
+  "categories": [
+    {
+      "id": "organico",
+      "name": "Orgánico",
+      "badge": "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
+      "emoji": "🟢",
+      "examples": "Restos de comida, hojas, madera",
+      "disposal": "Composta o contenedor orgánico municipal.",
+      "impact": "Reduce emisiones de metano en vertederos."
+    },
+    {
+      "id": "plastico",
+      "name": "Plástico",
+      "badge": "bg-blue-500/20 text-blue-300 border-blue-500/40",
+      "emoji": "🔵",
+      "examples": "Botellas PET, bolsas, envases",
+      "disposal": "Enjuaga y deposita en contenedor amarillo/azul según tu municipio.",
+      "impact": "Reciclar PET ahorra hasta un 88% de energía vs. producción nueva."
+    },
+    {
+      "id": "vidrio",
+      "name": "Vidrio",
+      "badge": "bg-yellow-500/20 text-yellow-200 border-yellow-500/40",
+      "emoji": "🟡",
+      "examples": "Botellas, frascos",
+      "disposal": "Contenedor verde de vidrio. Retira tapas metálicas.",
+      "impact": "El vidrio es 100% reciclable infinitamente."
+    },
+    {
+      "id": "metal",
+      "name": "Metal",
+      "badge": "bg-slate-500/20 text-slate-200 border-slate-400/40",
+      "emoji": "⚪",
+      "examples": "Latas de aluminio, chatarra",
+      "disposal": "Contenedor amarillo o punto limpio para metales.",
+      "impact": "Reciclar aluminio ahorra un 95% de energía."
+    },
+    {
+      "id": "papel",
+      "name": "Papel/Cartón",
+      "badge": "bg-amber-700/30 text-amber-200 border-amber-600/40",
+      "emoji": "🟤",
+      "examples": "Periódicos, cajas, revistas",
+      "disposal": "Contenedor azul. Evita papel manchado con grasa.",
+      "impact": "Cada tonelada reciclada salva ~17 árboles."
+    },
+    {
+      "id": "no_reciclable",
+      "name": "No Reciclable",
+      "badge": "bg-red-500/20 text-red-300 border-red-500/40",
+      "emoji": "🔴",
+      "examples": "Pañales, cerámica, residuos mixtos",
+      "disposal": "Contenedor gris o punto limpio autorizado.",
+      "impact": "Minimiza volumen; considera reducción en origen."
+    }
+  ]
+}

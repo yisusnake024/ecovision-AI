@@ -1,0 +1,62 @@
+{% extends 'main/layout_app.html' %}
+{% block title %}Dashboard — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="mb-8">
+  <h1 class="text-2xl font-bold text-white">Hola, {{ user.nombre }}</h1>
+  <p class="text-gray-400">Resumen de tu actividad de clasificación</p>
+</div>
+
+<div class="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+  <div class="glass-card p-5">
+    <p class="text-xs uppercase tracking-wider text-gray-500">Clasificaciones</p>
+    <p class="mt-2 text-3xl font-bold text-white">{{ stats.total }}</p>
+    <p class="mt-1 text-xs text-eco-400">Total registradas</p>
+  </div>
+  <div class="glass-card p-5">
+    <p class="text-xs uppercase tracking-wider text-gray-500">Categorías</p>
+    <p class="mt-2 text-3xl font-bold text-white">{{ stats.by_category|length }}</p>
+    <p class="mt-1 text-xs text-eco-400">Tipos detectados</p>
+  </div>
+  <div class="glass-card p-5">
+    <p class="text-xs uppercase tracking-wider text-gray-500">Cuenta</p>
+    <p class="mt-2 text-xl font-bold text-white">{{ user.nombre }}</p>
+    <p class="mt-1 text-xs text-gray-500">{{ user.email }}</p>
+  </div>
+  <div class="glass-card p-5">
+    <p class="text-xs uppercase tracking-wider text-gray-500">Estado IA</p>
+    <p class="mt-2 text-3xl font-bold text-eco-400">ON</p>
+    <p class="mt-1 text-xs text-gray-500">Demo / modelo local</p>
+  </div>
+</div>
+
+<div class="grid gap-6 lg:grid-cols-2">
+  <section class="glass-card p-6">
+    <h2 class="mb-4 text-lg font-semibold text-white">Nueva detección</h2>
+    <p class="mb-4 text-sm text-gray-400">Sube una imagen para clasificar residuos al instante.</p>
+    <div class="flex flex-wrap gap-3">
+      <a href="{{ url_for('realtime.camera_page') }}" class="btn-primary !w-auto inline-block px-6">Cámara en vivo</a>
+      <a href="{{ url_for('detection.upload_page') }}" class="inline-block rounded-xl border border-white/10 bg-white/5 px-6 py-3 text-sm text-gray-200 hover:bg-white/10">Subir imagen</a>
+    </div>
+  </section>
+
+  <section class="glass-card p-6">
+    <h2 class="mb-4 text-lg font-semibold text-white">Clasificaciones recientes</h2>
+    {% if recent %}
+    <ul class="space-y-3">
+      {% for item in recent %}
+      <li class="flex items-center justify-between rounded-xl border border-white/5 bg-black/20 px-4 py-3">
+        <div>
+          <p class="font-medium text-white">{{ item.categoria }}</p>
+          <p class="text-xs text-gray-500">{{ (item.confianza * 100)|round(1) }}% confianza</p>
+        </div>
+        <a href="{{ url_for('detection.result', classification_id=item.id) }}" class="text-sm text-eco-400 hover:text-eco-300">Ver</a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="text-sm text-gray-500">Aún no hay clasificaciones. ¡Sube tu primera imagen!</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

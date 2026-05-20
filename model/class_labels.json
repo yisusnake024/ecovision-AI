@@ -1,0 +1,45 @@
+{
+  "model": "mobilenetv2_transfer_learning",
+  "num_classes": 5,
+  "class_names": [
+    "carton",
+    "metal",
+    "organico",
+    "plastico",
+    "vidrio"
+  ],
+  "class_indices": {
+    "carton": 0,
+    "metal": 1,
+    "organico": 2,
+    "plastico": 3,
+    "vidrio": 4
+  },
+  "categories": [
+    {
+      "id": "carton",
+      "name": "Cartón",
+      "index": 0
+    },
+    {
+      "id": "metal",
+      "name": "Metal",
+      "index": 1
+    },
+    {
+      "id": "organico",
+      "name": "Orgánico",
+      "index": 2
+    },
+    {
+      "id": "plastico",
+      "name": "Plástico",
+      "index": 3
+    },
+    {
+      "id": "vidrio",
+      "name": "Vidrio",
+      "index": 4
+    }
+  ]
+}

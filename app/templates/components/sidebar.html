@@ -1,0 +1,28 @@
+<aside class="hidden w-64 shrink-0 flex-col border-r border-white/5 bg-eco-900/50 p-4 lg:flex">
+  <div class="mb-8 flex items-center gap-3 px-2">
+    <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="Logo" class="h-9 w-9 rounded-lg">
+    <span class="font-semibold text-white">{{ app_name }}</span>
+  </div>
+  <nav class="flex flex-1 flex-col gap-1">
+    {% set ep = request.endpoint or '' %}
+    <a href="{{ url_for('main.dashboard') }}" class="sidebar-link {% if ep == 'main.dashboard' %}sidebar-link-active{% endif %}">
+      <span>📊</span> Dashboard
+    </a>
+    <a href="{{ url_for('detection.upload_page') }}" class="sidebar-link {% if ep and ep.startswith('detection.') %}sidebar-link-active{% endif %}">
+      <span>🔍</span> Subir imagen
+    </a>
+    <a href="{{ url_for('realtime.camera_page') }}" class="sidebar-link {% if ep and ep.startswith('realtime.') %}sidebar-link-active{% endif %}">
+      <span>📹</span> Cámara en vivo
+    </a>
+    <a href="{{ url_for('hybrid.monitor_page') }}" class="sidebar-link {% if ep and ep.startswith('hybrid.') %}sidebar-link-active{% endif %}">
+      <span>🛰️</span> Monitor híbrido
+    </a>
+    <a href="{{ url_for('stats.overview') }}" class="sidebar-link {% if ep and ep.startswith('stats.') %}sidebar-link-active{% endif %}">
+      <span>📈</span> Estadísticas
+    </a>
+  </nav>
+  <div class="mt-auto rounded-xl border border-eco-500/20 bg-eco-500/10 p-4 text-xs text-eco-300">
+    <p class="font-medium text-white">Impacto positivo</p>
+    <p class="mt-1 text-gray-400">Cada clasificación ayuda a reducir residuos mal gestionados.</p>
+  </div>
+</aside>

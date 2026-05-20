@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ app_name }}{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            eco: { 950: '#022c22', 900: '#064e3b', 800: '#065f46', 600: '#059669', 500: '#10b981', 400: '#34d399', 300: '#6ee7b7' }
+          },
+          boxShadow: { glow: '0 0 40px rgba(16, 185, 129, 0.25)', card: '0 8px 32px rgba(0, 0, 0, 0.35)' },
+          backgroundImage: { 'eco-gradient': 'radial-gradient(ellipse at top, #064e3b 0%, #022c22 55%, #011a14 100%)' }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            eco: { 950: '#022c22', 900: '#064e3b', 800: '#065f46', 600: '#059669', 500: '#10b981', 400: '#34d399', 300: '#6ee7b7' }
+          },
+          boxShadow: { glow: '0 0 40px rgba(16, 185, 129, 0.25)', card: '0 8px 32px rgba(0, 0, 0, 0.35)' },
+          backgroundImage: { 'eco-gradient': 'radial-gradient(ellipse at top, #064e3b 0%, #022c22 55%, #011a14 100%)' }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/output.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  {% block head %}{% endblock %}
+</head>
+<body class="min-h-screen bg-eco-gradient font-sans">
+  {% if not hide_nav %}
+    {% include 'components/navbar.html' %}
+  {% endif %}
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="fixed right-4 top-20 z-50 space-y-2">
+        {% for category, message in messages %}
+          <div class="rounded-xl border px-4 py-3 text-sm shadow-lg backdrop-blur
+            {% if category == 'error' %}border-red-500/40 bg-red-500/20 text-red-100
+            {% elif category == 'success' %}border-eco-500/40 bg-eco-500/20 text-eco-100
+            {% else %}border-blue-500/40 bg-blue-500/20 text-blue-100{% endif %}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block body %}{% endblock %}
+
+  {% if not hide_footer %}
+    {% include 'components/footer.html' %}
+  {% endif %}
+
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

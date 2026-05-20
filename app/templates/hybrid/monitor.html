@@ -1,0 +1,131 @@
+{% extends 'main/layout_app.html' %}
+{% block title %}Monitor híbrido IA — {{ app_name }}{% endblock %}
+
+{% block head %}
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<style>
+  .scan-line {
+    background: linear-gradient(180deg, transparent, rgba(16, 185, 129, 0.35), transparent);
+    animation: scan 2.8s ease-in-out infinite;
+  }
+  @keyframes scan {
+    0%, 100% { transform: translateY(-100%); opacity: 0; }
+    50% { transform: translateY(100%); opacity: 1; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400/80">Plataforma IA ambiental</p>
+    <h1 class="mt-1 text-2xl font-bold text-white">Monitor híbrido YOLO + Keras</h1>
+    <p class="mt-1 text-sm text-gray-400">Detección de objetos + clasificación refinada de residuos</p>
+  </div>
+  <div class="flex flex-wrap items-center gap-3">
+    <span id="mode-pill" class="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs text-cyan-200">YOLO + Keras</span>
+    <span id="status-pill" class="inline-flex items-center gap-2 rounded-full border border-gray-600/50 bg-black/40 px-3 py-1 text-xs text-gray-400">
+      <span id="status-dot" class="h-2 w-2 rounded-full bg-gray-500"></span>
+      <span id="status-text">Inicializando</span>
+    </span>
+  </div>
+</div>
+
+<div class="camera-toolbar mb-4 flex flex-wrap items-center gap-3">
+  <button type="button" id="btn-start" data-camera-start class="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-gradient-to-r from-cyan-600 to-eco-500 px-6 py-3 text-sm font-semibold text-white shadow-glow hover:from-cyan-500 hover:to-eco-400">
+    Iniciar monitor
+  </button>
+  <button type="button" id="btn-stop" class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm text-gray-200 disabled:opacity-40" disabled>
+    Detener
+  </button>
+</div>
+
+<div class="grid gap-6 xl:grid-cols-5">
+  <section class="glass-card relative p-4 xl:col-span-3">
+    <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-2xl">
+      <div class="scan-line h-full w-full opacity-40"></div>
+    </div>
+    <div class="relative z-10 aspect-video overflow-hidden rounded-2xl bg-black/70 ring-2 ring-cyan-500/20">
+      <video id="webcam" class="h-full w-full object-cover" playsinline muted autoplay></video>
+      <canvas id="overlay-canvas" class="pointer-events-none absolute inset-0 z-20 h-full w-full"></canvas>
+      <canvas id="capture-canvas" class="hidden"></canvas>
+      <div id="idle-overlay" class="pointer-events-auto absolute inset-0 z-30 flex flex-col items-center justify-center gap-4 bg-black/60 p-4 backdrop-blur-sm">
+        <p class="text-center text-sm text-gray-300">Vista del sensor ambiental</p>
+        <button type="button" id="btn-start-overlay" data-camera-start class="inline-flex min-h-[48px] min-w-[200px] items-center justify-center rounded-xl bg-gradient-to-r from-cyan-600 to-eco-500 px-8 py-4 font-bold text-white shadow-glow hover:from-cyan-500 hover:to-eco-400">
+          Activar cámara
+        </button>
+      </div>
+      <div class="pointer-events-none absolute left-3 top-3 z-20 flex items-center gap-2 rounded-lg bg-black/60 px-2 py-1 text-xs">
+        <span class="h-2 w-2 animate-pulse rounded-full bg-red-500"></span>
+        <span class="text-red-200">HYBRID LIVE</span>
+      </div>
+      <p id="camera-error" class="pointer-events-auto absolute inset-0 z-40 hidden flex-col items-center justify-center bg-black/90 p-6 text-center text-sm text-red-200"></p>
+    </div>
+    <p class="relative z-10 mt-3 text-xs text-gray-500">Inferencia cada ~{{ predict_interval_ms }} ms · YOLO localiza · Keras clasifica</p>
+  </section>
+
+  <section class="flex flex-col gap-4 xl:col-span-2">
+    <div class="glass-card border border-cyan-500/10 p-6" id="primary-card">
+      <p class="text-xs uppercase tracking-widest text-cyan-400/70">Objeto principal</p>
+      <div class="mt-3 flex items-center gap-3">
+        <span id="result-emoji" class="text-4xl">🌿</span>
+        <div>
+          <p id="result-label" class="text-2xl font-bold text-white">—</p>
+          <p id="result-sub" class="text-sm text-gray-500">Esperando señal</p>
+        </div>
+      </div>
+      <div class="mt-4 grid grid-cols-2 gap-3 text-xs">
+        <div class="rounded-lg bg-black/30 p-3">
+          <p class="text-gray-500">YOLO</p>
+          <p id="yolo-label" class="mt-1 font-medium text-cyan-300">—</p>
+          <p id="yolo-conf" class="text-gray-400">0%</p>
+        </div>
+        <div class="rounded-lg bg-black/30 p-3">
+          <p class="text-gray-500">Keras refinado</p>
+          <p id="keras-label" class="mt-1 font-medium text-eco-400">—</p>
+          <p id="keras-conf" class="text-gray-400">0%</p>
+        </div>
+      </div>
+      <div class="mt-4">
+        <div class="mb-2 flex justify-between text-sm">
+          <span class="text-gray-400">Confianza combinada</span>
+          <span id="conf-value" class="font-semibold text-eco-400">0%</span>
+        </div>
+        <div class="h-2.5 overflow-hidden rounded-full bg-black/40">
+          <div id="conf-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-cyan-600 to-eco-400 transition-all duration-500"></div>
+        </div>
+      </div>
+      <p id="det-count" class="mt-3 text-xs text-gray-500">0 objetos detectados</p>
+      <p id="mock-banner" class="mt-3 hidden rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-100"></p>
+    </div>
+
+    <div class="glass-card max-h-48 overflow-y-auto p-4">
+      <p class="text-xs uppercase tracking-wider text-gray-500">Detecciones en frame</p>
+      <ul id="detections-list" class="mt-2 space-y-2 text-xs text-gray-400">
+        <li class="text-gray-600">—</li>
+      </ul>
+    </div>
+
+    <div class="glass-card p-4 text-xs text-gray-500">
+      <p>Modo: <span id="pipeline-mode" class="text-cyan-300">—</span></p>
+      <p class="mt-1">Latencia: <span id="latency-ms">—</span></p>
+      <p class="mt-1">FPS análisis: <span id="analyze-fps">—</span></p>
+      <p class="mt-1">Guardado: <span id="save-status">automático</span></p>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script>
+  window.ECO_HYBRID = {
+    predictUrl: "{{ url_for('hybrid.api_predict') }}",
+    statusUrl: "{{ url_for('hybrid.api_status') }}",
+    intervalMs: {{ predict_interval_ms }},
+    frameQuality: {{ frame_quality }},
+    maxFrameWidth: {{ max_frame_width }},
+  };
+</script>
+<script src="{{ url_for('static', filename='js/hybrid_camera.js') }}" defer></script>
+{% endblock %}

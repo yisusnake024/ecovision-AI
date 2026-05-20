@@ -1,0 +1,18 @@
+# Stack fijo para Python 3.11 (plan original EcoVision)
+# Uso: py -3.11 -m venv venv && pip install -r requirements-py311.txt
+
+Flask==3.1.1
+python-dotenv==1.1.0
+Jinja2==3.1.6
+Werkzeug==3.1.3
+
+numpy==1.26.4
+opencv-python==4.9.0.80
+Pillow==10.4.0
+tensorflow==2.15.0
+
+supabase==2.11.0
+Flask-Login==0.6.3
+Flask-WTF==1.2.2
+email-validator==2.2.0
+gunicorn==23.0.0

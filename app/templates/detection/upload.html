@@ -1,0 +1,23 @@
+{% extends 'main/layout_app.html' %}
+{% block title %}Detección IA — {{ app_name }}{% endblock %}
+
+{% block content %}
+<h1 class="mb-2 text-2xl font-bold text-white">Detección IA</h1>
+<p class="mb-8 text-gray-400">Arrastra una imagen o haz clic para seleccionar</p>
+
+<form id="upload-form" action="{{ url_for('detection.upload') }}" method="post" enctype="multipart/form-data" class="glass-card p-8">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div id="drop-zone" class="flex min-h-[280px] cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-eco-500/30 bg-eco-500/5 transition hover:border-eco-400/50 hover:bg-eco-500/10">
+    <p class="text-4xl">📷</p>
+    <p class="mt-3 font-medium text-white">Suelta tu imagen aquí</p>
+    <p class="mt-1 text-sm text-gray-500">PNG, JPG, JPEG o WEBP — máx. 16 MB</p>
+    <input type="file" name="image" id="image-input" accept="image/*" class="hidden" required>
+    <img id="preview" class="mt-4 hidden max-h-48 rounded-xl object-contain" alt="Vista previa">
+  </div>
+  <button type="submit" id="submit-btn" class="btn-primary mt-6" disabled>Analizar residuo</button>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/upload.js') }}" defer></script>
+{% endblock %}

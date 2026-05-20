@@ -1,0 +1,43 @@
+{% extends 'main/layout_app.html' %}
+{% block title %}Resultado híbrido — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+  <a href="{{ url_for('hybrid.upload_page') }}" class="text-sm text-eco-400 hover:underline">← Nueva análisis</a>
+  <h1 class="mt-4 text-2xl font-bold text-white">Resultado híbrido</h1>
+  <p class="text-sm text-gray-400">Modo: {{ mode }} · {{ detection_count }} objeto(s)</p>
+</div>
+
+<div class="grid gap-6 lg:grid-cols-2">
+  <div class="glass-card overflow-hidden p-4">
+    <img src="{{ image_url }}" alt="Captura" class="w-full rounded-xl object-contain">
+  </div>
+  <div class="glass-card p-6">
+    <p class="text-xs uppercase text-gray-500">Categoría principal</p>
+    <p class="mt-2 text-3xl font-bold text-white">{{ item.categoria }}</p>
+    <p class="mt-2 text-eco-400">{{ conf_pct }}% confianza</p>
+    {% if uncertain %}
+    <p class="mt-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-sm text-amber-100">Confianza baja</p>
+    {% endif %}
+    {% if is_mock %}
+    <p class="mt-3 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-200">Modo demostración</p>
+    {% endif %}
+    <p class="mt-4 text-sm text-gray-400">{{ item.recomendacion }}</p>
+    <p class="mt-2 text-sm text-eco-300">{{ item.impacto }}</p>
+  </div>
+</div>
+
+{% if detections %}
+<section class="glass-card mt-6 p-6">
+  <h2 class="text-lg font-semibold text-white">Objetos detectados</h2>
+  <ul class="mt-4 space-y-3">
+    {% for d in detections %}
+    <li class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-black/25 px-4 py-3 text-sm">
+      <span class="text-white">{{ d.categoria }} <span class="text-gray-500">(YOLO: {{ d.yolo_label }})</span></span>
+      <span class="text-eco-400">{{ d.confianza }}% · Keras {{ d.confianza_keras }}%</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,38 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.flaskenv.local
+instance/
+.pytest_cache/
+.coverage
+htmlcov/
+node_modules/
+app/static/uploads/*
+!app/static/uploads/.gitkeep
+*.h5
+*.keras
+
+# Dataset (imágenes pesadas — no subir a git)
+dataset/raw/**/*
+!dataset/raw/**/.gitkeep
+dataset/train/
+dataset/val/
+
+# Artefactos de entrenamiento
+model/*.keras
+model/*.png
+model/training_history.json
+!model/.gitkeep
+
+# ML temporal
+ml/
+.DS_Store
+Thumbs.db
+
+# Supabase CLI
+.supabase/
+supabase/.branches
+supabase/.temp

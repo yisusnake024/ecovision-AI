@@ -1,0 +1,17 @@
+{
+  "name": "ecovision-ai",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i ./app/static/css/input.css -o ./app/static/css/output.css --minify",
+    "watch:css": "tailwindcss -i ./app/static/css/input.css -o ./app/static/css/output.css --watch",
+    "supabase": "supabase",
+    "db:push": "supabase db push",
+    "db:reset": "supabase db reset",
+    "supabase:link": "supabase link --project-ref szsbyzwtrdmwvokiviev"
+  },
+  "devDependencies": {
+    "supabase": "^2.20.0",
+    "tailwindcss": "^3.4.17"
+  }
+}

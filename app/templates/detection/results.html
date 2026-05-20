@@ -1,0 +1,73 @@
+{% extends 'main/layout_app.html' %}
+{% block title %}Resultado — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+  <a href="{{ url_for('detection.upload_page') }}" class="text-sm text-eco-400 hover:text-eco-300">← Nueva detección</a>
+  <h1 class="mt-2 text-2xl font-bold text-white">Resultado de clasificación</h1>
+</div>
+
+<div class="grid gap-6 lg:grid-cols-2">
+  <section class="glass-card overflow-hidden p-4">
+    <img src="{{ image_url }}" alt="Imagen analizada" class="w-full rounded-xl object-cover">
+  </section>
+
+  <section class="glass-card p-6">
+    <p class="text-sm uppercase tracking-wider text-gray-500">Categoría detectada</p>
+    <h2 class="mt-2 text-3xl font-bold {% if uncertain %}text-amber-300{% else %}text-eco-300{% endif %}">{{ item.categoria }}</h2>
+
+    {% if uncertain %}
+    <p class="mt-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-sm text-amber-200">
+      <strong>Confianza baja ({{ conf_pct }}%).</strong> El modelo no está seguro: mira el Top 3 y, si puedes, sube otra foto con el objeto centrado, buena luz y fondo simple.
+    </p>
+    {% endif %}
+    {% if resolver_note == 'glass_plastic' %}
+    <p class="mt-3 rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-2 text-sm text-blue-100">
+      El modelo dudaba entre plástico y vidrio (materiales transparentes muy parecidos). Se priorizó <strong>vidrio</strong> por ser el caso más habitual en botellas de este tipo.
+    </p>
+    {% endif %}
+    {% if is_mock %}
+    <p class="mt-3 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-200">
+      El modelo entrenado no está cargado; resultado en modo demo.
+    </p>
+    {% endif %}
+
+    {% if top_k %}
+    <div class="mt-6">
+      <p class="text-xs uppercase tracking-wider text-gray-500">Top 3 predicciones</p>
+      <ul class="mt-2 space-y-2">
+        {% for p in top_k %}
+        <li class="flex justify-between rounded-lg bg-black/20 px-3 py-2 text-sm">
+          <span class="text-gray-200">{{ p.name }}</span>
+          <span class="text-eco-400">{{ (p.confidence * 100)|round(1) }}%</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    <div class="mt-8">
+      <div class="mb-2 flex justify-between text-sm">
+        <span class="text-gray-400">Confianza</span>
+        <span class="font-semibold text-white">{{ conf_pct }}%</span>
+      </div>
+      <div class="h-3 overflow-hidden rounded-full bg-black/40">
+        <div class="h-full rounded-full bg-gradient-to-r from-eco-600 to-eco-400 transition-all" style="width: {{ conf_pct }}%"></div>
+      </div>
+    </div>
+
+    <div class="mt-8 space-y-4">
+      <div class="rounded-xl border border-eco-500/20 bg-eco-500/10 p-4">
+        <p class="text-xs font-medium uppercase text-eco-400">Recomendación</p>
+        <p class="mt-1 text-sm text-gray-200">{{ item.recomendacion }}</p>
+      </div>
+      <div class="rounded-xl border border-blue-500/20 bg-blue-500/10 p-4">
+        <p class="text-xs font-medium uppercase text-blue-400">Impacto ambiental</p>
+        <p class="mt-1 text-sm text-gray-200">{{ item.impacto }}</p>
+      </div>
+    </div>
+
+    <a href="{{ url_for('main.dashboard') }}" class="btn-primary mt-8 inline-block text-center">Volver al dashboard</a>
+  </section>
+</div>
+{% endblock %}

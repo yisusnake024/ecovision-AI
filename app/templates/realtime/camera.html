@@ -1,0 +1,97 @@
+{% extends 'main/layout_app.html' %}
+{% block title %}Cámara en vivo — {{ app_name }}{% endblock %}
+
+{% block head %}
+<meta name="csrf-token" content="{{ csrf_token() }}">
+{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <h1 class="text-2xl font-bold text-white">Detección en tiempo real</h1>
+    <p class="mt-1 text-gray-400">Clasificación continua con cámara web</p>
+  </div>
+  <div class="flex items-center gap-3">
+    <span id="status-pill" class="inline-flex items-center gap-2 rounded-full border border-gray-600/50 bg-black/30 px-3 py-1 text-xs text-gray-400">
+      <span id="status-dot" class="h-2 w-2 rounded-full bg-gray-500"></span>
+      <span id="status-text">Inicializando</span>
+    </span>
+  </div>
+</div>
+
+{# Controles siempre visibles (móvil y escritorio) #}
+<div class="camera-toolbar mb-4 flex flex-wrap items-center gap-3">
+  <button type="button" id="btn-start" data-camera-start class="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-gradient-to-r from-eco-600 to-eco-500 px-6 py-3 text-sm font-semibold text-white shadow-glow hover:from-eco-500 hover:to-eco-400">
+    Iniciar cámara
+  </button>
+  <button type="button" id="btn-stop" class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/15 bg-white/10 px-6 py-3 text-sm text-gray-200 disabled:opacity-40" disabled>
+    Detener
+  </button>
+  <p class="w-full text-xs text-gray-500 sm:w-auto sm:ml-auto">Acepta el permiso de cámara en el navegador.</p>
+</div>
+
+<div class="grid gap-6 xl:grid-cols-5">
+  <section class="glass-card p-4 xl:col-span-3">
+    <div class="relative aspect-video overflow-hidden rounded-2xl bg-black/60 ring-1 ring-eco-500/20">
+      <video id="webcam" class="h-full w-full object-cover" playsinline muted autoplay></video>
+      <canvas id="capture-canvas" class="hidden"></canvas>
+      <div id="camera-idle-overlay" class="pointer-events-auto absolute inset-0 z-30 flex flex-col items-center justify-center gap-4 bg-black/55 p-4 backdrop-blur-sm">
+        <p class="text-center text-sm text-gray-300">Vista previa de la cámara</p>
+        <button type="button" id="btn-start-overlay" data-camera-start class="inline-flex min-h-[48px] min-w-[200px] items-center justify-center rounded-xl bg-gradient-to-r from-eco-600 to-eco-500 px-8 py-4 text-base font-bold text-white shadow-glow hover:from-eco-500 hover:to-eco-400">
+          Activar cámara
+        </button>
+      </div>
+      <div class="pointer-events-none absolute left-3 top-3 z-20 rounded-lg bg-black/50 px-2 py-1 text-xs text-eco-300">LIVE</div>
+      <p id="camera-error" class="pointer-events-auto absolute inset-0 z-40 hidden flex-col items-center justify-center bg-black/90 p-6 text-center text-sm text-red-200"></p>
+    </div>
+    <p class="mt-3 text-xs text-gray-500">Predicción cada ~{{ predict_interval_ms }} ms</p>
+  </section>
+
+  <section class="flex flex-col gap-4 xl:col-span-2">
+    <div class="glass-card p-6" id="result-card">
+      <p class="text-xs uppercase tracking-widest text-gray-500">Clasificación IA</p>
+      <div class="mt-3 flex items-center gap-3">
+        <span id="result-emoji" class="text-4xl">🔍</span>
+        <div>
+          <p id="result-label" class="text-2xl font-bold text-white">—</p>
+          <p id="result-sub" class="text-sm text-gray-500">Pulsa Iniciar cámara</p>
+        </div>
+      </div>
+      <div class="mt-6">
+        <div class="mb-2 flex justify-between text-sm">
+          <span class="text-gray-400">Confianza</span>
+          <span id="conf-value" class="font-semibold text-eco-400">0%</span>
+        </div>
+        <div class="h-2.5 overflow-hidden rounded-full bg-black/40">
+          <div id="conf-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-eco-600 to-eco-400 transition-all duration-500"></div>
+        </div>
+      </div>
+      <p id="result-hint" class="mt-4 hidden rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-100"></p>
+      <p id="mock-banner" class="mt-4 hidden rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-200"></p>
+    </div>
+    <div class="glass-card p-5">
+      <p class="text-xs uppercase tracking-wider text-gray-500">Top 3</p>
+      <ul id="top-k-list" class="mt-3 space-y-2 text-sm text-gray-400"><li class="text-gray-600">—</li></ul>
+    </div>
+    <div class="glass-card p-5 text-xs text-gray-500">
+      <p>Latencia: <span id="latency-ms">—</span></p>
+      <p class="mt-1">Guardado: <span id="save-status">automático</span></p>
+      <p class="mt-1">FPS: <span id="analyze-fps">—</span></p>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script>
+  window.ECO_REALTIME = {
+    predictUrl: "{{ url_for('realtime.api_predict') }}",
+    statusUrl: "{{ url_for('realtime.api_status') }}",
+    intervalMs: {{ predict_interval_ms }},
+    frameQuality: {{ frame_quality }},
+    maxFrameWidth: {{ max_frame_width }},
+  };
+</script>
+<script src="{{ url_for('static', filename='js/realtime_camera.js') }}" defer></script>
+{% endblock %}

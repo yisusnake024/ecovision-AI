@@ -1,0 +1,6 @@
+# Dependencias solo para entrenamiento (Colab o venv local)
+tensorflow>=2.20.0
+numpy>=2.0.0
+opencv-python>=4.10.0
+matplotlib>=3.8.0
+Pillow>=10.0.0

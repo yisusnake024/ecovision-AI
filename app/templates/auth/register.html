@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% set hide_nav = true %}
+{% set hide_footer = true %}
+{% block title %}Registro — {{ app_name }}{% endblock %}
+
+{% block body %}
+<div class="relative flex min-h-screen items-center justify-center px-4 py-12">
+  <div class="glass-card w-full max-w-md p-8">
+    <div class="mb-8 text-center">
+      <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="Logo" class="mx-auto mb-4 h-14 w-14 rounded-2xl shadow-glow">
+      <h1 class="text-2xl font-bold text-white">Crear cuenta</h1>
+      <p class="mt-1 text-sm text-gray-400">Únete a {{ app_name }}</p>
+    </div>
+
+    <form method="post" class="space-y-4">
+      {{ form.hidden_tag() }}
+      <div>
+        {{ form.nombre(class_='input-field !pl-4', placeholder='Nombre completo') }}
+        {% for e in form.nombre.errors %}<p class="mt-1 text-xs text-red-400">{{ e }}</p>{% endfor %}
+      </div>
+      <div>
+        {{ form.email(class_='input-field !pl-4', placeholder='Email') }}
+        {% for e in form.email.errors %}<p class="mt-1 text-xs text-red-400">{{ e }}</p>{% endfor %}
+      </div>
+      <div>
+        {{ form.password(class_='input-field !pl-4', placeholder='Contraseña') }}
+        {% for e in form.password.errors %}<p class="mt-1 text-xs text-red-400">{{ e }}</p>{% endfor %}
+      </div>
+      <div>
+        {{ form.confirm(class_='input-field !pl-4', placeholder='Confirmar contraseña') }}
+        {% for e in form.confirm.errors %}<p class="mt-1 text-xs text-red-400">{{ e }}</p>{% endfor %}
+      </div>
+      <button type="submit" class="btn-primary">Registrarse</button>
+    </form>
+
+    <p class="mt-6 text-center text-sm text-gray-400">
+      ¿Ya tienes cuenta?
+      <a href="{{ url_for('auth.login') }}" class="font-medium text-eco-400 hover:text-eco-300">Inicia sesión</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
